@@ -1,0 +1,839 @@
+/* Reset básico para evitar márgenes y paddings predeterminados del navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-bg: #111;
+    --color-panel: rgba(20, 20, 20, 0.95);
+    --color-surface: #252525;
+    --color-text: #f0f0f0;
+    --color-muted: #aaa;
+    --color-accent: #d4a017;
+    --color-accent-soft: #f5c542;
+    --color-danger: #dc3545;
+    --color-danger-hover: #b52a3b;
+}
+
+/* Estilos globales del cuerpo de la página */
+body {
+    font-family: "Advent Pro", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+    "wdth" 100;
+    background-image: url(./Imagenes/imgPared.jpg); /* Fondo oscuro general */
+    color: var(--color-text); /* Texto claro para contraste */
+    line-height: 1.6; /* Espacio entre líneas más cómodo */
+}
+
+/* Encabezado principal: logo y navegación */
+header {
+    background-image: url(./Imagenes/imgRojo.jpg);
+    background-size: cover; /* Asegura que la imagen ocupe todo el área del header */
+    background-position: left center; /* Centra la imagen de fondo */
+    background-repeat: no-repeat;
+    min-height: 100px;
+    padding: 10px 20px 10px 120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    filter:drop-shadow(0 0 3px #000000);
+    filter:contraste(1.2);
+}
+
+/* Estilo del logo */
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #f0f0f0;
+}
+
+/* Imagen del logo */
+.logo img {
+    position: fixed;
+    top: 10px;
+    left: 20px;
+    width: 80px;
+    height: 80px;
+    filter: invert(100%);
+    z-index: 100;
+}
+
+/* Asegura espacio para el logo fijo y evita superposición con contenido */
+section,
+footer {
+    padding-left: 120px;
+}
+
+@media (max-width: 900px) {
+    .logo img {
+        position: static;
+        top: auto;
+        left: auto;
+    }
+
+    header {
+        padding-left: 20px;
+        min-height: auto;
+    }
+
+    section,
+    footer {
+        padding-left: 30px;
+    }
+}
+
+.logo-texto {
+    font-family: "Notable", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.5rem;
+    font-kerning: none;
+    padding: 2vh 2vw;
+    color: #f0f0f0;
+    filter: drop-shadow(0 0 2px #000000);
+}
+
+/* Enlaces del menú de navegación */
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: color 0.3s; /* Transición suave al pasar el cursor */
+}
+
+/* Hover sobre los enlaces de navegación */
+nav a:hover,
+nav a:focus-visible {
+    color: #d4a017;
+    outline: 2px solid #d4a017;
+    outline-offset: 3px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #d4a017;
+    outline-offset: 2px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.cart-badge {
+    background: #111;
+    color: #f0f0f0;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-weight: bold;
+    border: 1px solid #d4a017;
+}
+
+/* Sección principal de bienvenida */
+.hero {
+    position: relative;
+    background-image: url(./Imagenes/imgMoto.jpg);
+    background-size: cover; /* Asegura que la imagen ocupe todo el área del hero */
+    background-position: center;
+    text-align: center;
+    padding: 40px 10px;
+    overflow:visible;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: inherit;
+    background-size: inherit;
+    background-position: inherit;
+    filter: blur(2px);
+    z-index: 0;
+} 
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Título principal dentro del hero */
+.hero h1 {
+    font-size: 3rem;
+    color: #ffffff;
+    filter:drop-shadow(0 0 3px #000000);
+    margin-bottom: 15px;
+}
+
+/* Descripción dentro del hero */
+.hero p {
+    font-size: 1.2rem;
+    color: #ffffff;
+    filter:drop-shadow(0 0 2px #000000);
+    margin-bottom: 30px;
+}
+
+/* Botón principal de acción */
+.btn {
+    display: inline-block;
+    background-color: #f0f0f0;
+    color: #000000;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #d4a017;
+    color: #f0f0f0;
+}
+
+.section-top-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 24px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background-color: #f0f0f0;
+    color: #000000;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border: 1px solid #d4a017;
+    width: fit-content;
+}
+
+.section-top-link:hover {
+    background-color: #d4a017;
+    color: #f0f0f0;
+}
+
+.detalle-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 18px;
+}
+
+.detalle-nav-link {
+    margin-top: 0;
+}
+
+/* Estilos comunes para cada sección de contenido */
+section {
+    padding: 60px 30px;
+    max-width: 1100px;
+    margin-top: 40px;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+/* Títulos de sección */
+section h2 {
+    display: block;
+    background-color: #f0f0f0;
+    text-align: center;
+    font-size: 2rem;
+    color: #000000;
+    margin: 0 auto 10px;
+    border-radius: 5px;
+    padding: 10px 20px;
+    filter: drop-shadow(0 0 2px #000000);
+    width: fit-content;
+}
+
+/* Texto introductorio de sección */
+section > p {
+    text-align: center;
+    color: #f0f0f0;
+    margin-bottom: 40px;
+}
+
+/* Layout de rejilla para tarjetas y reseñas */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* Tarjetas de cada trabajo */
+.card {
+    background: #252525;
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #333;
+}
+
+/* Efecto hover en las tarjetas */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-color: #d4a017;
+}
+
+/* Imagen/icono de la tarjeta */
+.card-img {
+    width: 100%;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Título dentro de la tarjeta */
+.card h3 {
+    padding: 15px 20px 5px;
+    color: #d4a017;
+}
+
+/* Descripción dentro de la tarjeta */
+.card p {
+    padding: 0 20px;
+    color: #aaa;
+    font-size: 0.95rem;
+}
+
+/* Texto de enlace/detalle dentro de la tarjeta */
+.precio {
+    display: block;
+    padding: 15px 20px 20px;
+    color: #d4a017;
+    font-weight: bold;
+}
+
+/* Vista previa dentro de la tarjeta (se muestra al pasar el cursor) */
+.card {
+    position: relative;
+}
+
+/* Estilo del bloque de reseñas */
+.review {
+    background: #252525;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 4px solid #d4a017;
+}
+
+.productos-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.productos-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.product-card {
+    background: #1f1f1f;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #3a3a3a;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fff;
+    padding: 10px;
+}
+
+.product-card h3 {
+    color: #f5c542;
+    min-height: 48px;
+}
+
+.product-card p {
+    color: #f0f0f0;
+    font-weight: bold;
+}
+
+.btn-small {
+    padding: 10px 16px;
+    border: none;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.cart-panel {
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid #d4a017;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cart-view-link {
+    margin-top: 6px;
+    text-align: center;
+    background-color: #d4a017;
+    color: #111;
+}
+
+.cart-view-link:hover {
+    background-color: #f5c542;
+    color: #111;
+}
+
+.cart-page {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 24px;
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid #3a3a3a;
+    border-radius: 16px;
+}
+
+.cart-page-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #444;
+}
+
+.cart-total-highlight {
+    background: linear-gradient(135deg, #d4a017, #f5c542);
+    color: #111;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(212, 160, 23, 0.3);
+}
+
+.cart-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: #fff;
+    border: none;
+}
+
+.btn-danger:hover {
+    background: #b52a3b;
+    color: #fff;
+}
+
+.cart-page-items {
+    display: grid;
+    gap: 16px;
+}
+
+.cart-page-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid #444;
+    border-radius: 12px;
+    background: #1a1a1a;
+}
+
+.cart-page-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #f0f0f0;
+}
+
+.quantity-input {
+    width: 70px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #666;
+    background: #111;
+    color: #f0f0f0;
+}
+
+.remove-btn {
+    background: #dc3545;
+    color: #fff;
+}
+
+.remove-btn:hover {
+    background: #b52a3b;
+}
+
+.empty-cart {
+    color: #f0f0f0;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    .cart-page-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-page-actions {
+        align-items: flex-start;
+    }
+}
+
+.cart-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.cart-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #f0f0f0;
+}
+
+.cart-total {
+    font-weight: bold;
+    color: #f5c542;
+}
+
+.feedback {
+    max-width: 600px;
+    margin: 0 auto 20px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: none;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    background: rgba(20, 20, 20, 0.95);
+    color: #f0f0f0;
+    border: 1px solid #d4a017;
+}
+
+.feedback.success {
+    display: block;
+    background: rgba(212, 160, 23, 0.18);
+    color: #f5c542;
+    border-color: #d4a017;
+}
+
+.feedback.error {
+    display: block;
+    background: rgba(220, 53, 69, 0.18);
+    color: #f8c6cb;
+    border-color: #dc3545;
+}
+
+.api-error {
+    color: #f8c6cb;
+    font-weight: bold;
+}
+
+.contact-form,
+.checkout-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.checkout-form {
+    margin-top: 28px;
+    padding: 20px;
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid #3a3a3a;
+    border-radius: 12px;
+}
+
+.checkout-form h3 {
+    color: #d4a017;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 900px) {
+    .productos-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Estilos comunes de las páginas de detalle */
+.pagina-detalle {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+}
+
+.pagina-detalle .detalle-card {
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid #3a3a3a;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.pagina-detalle .detalle-volver {
+    color: #d4a017;
+    filter: drop-shadow(0 0 2px #000000);
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.pagina-detalle .detalle-imagen {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 320px;
+    border-radius: 12px;
+    margin: 20px 0;
+    border: 1px solid #444;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+.pagina-detalle .detalle-contenido {
+    display: grid;
+    gap: 16px;
+}
+
+.pagina-detalle .detalle-titulo,
+.pagina-detalle .detalle-subtitulo {
+    color: #d4a017;
+    background-color: rgba(25, 25, 25, 0.7);
+    max-width: fit-content;
+    border-radius: 5px;
+    padding: 6px 12px;
+    display: inline-block;
+}
+
+.pagina-detalle .detalle-resumen {
+    color: #e4e4e4;
+    margin: 0;
+}
+
+.pagina-detalle .detalle-lista {
+    color: #d9d9d9;
+    background-color: rgba(25, 25, 25, 0.7);
+    margin: 0 0 0 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: grid;
+    gap: 8px;
+}
+
+.pagina-detalle .detalle-pie {
+    color: #bdbdbd;
+    margin-top: 4px;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .pagina-detalle {
+        padding: 24px 16px 60px;
+    }
+
+    .pagina-detalle .detalle-card {
+        padding: 18px;
+    }
+
+    .pagina-detalle .detalle-imagen {
+        height: 220px;
+    }
+
+    .pagina-detalle .detalle-lista {
+        margin-left: 0;
+    }
+}
+
+/* Formulario de contacto en la sección de contacto */
+.contacto {
+    display: block;
+    gap: 20px;
+}
+
+.contact-form {
+    display: grid;
+    gap: 15px;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.contact-form label {
+    background-color: #f0f0f0;
+    color: #000000;
+    font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #444;
+    background: rgba(25, 25, 25, 0.5);
+    color: #f0f0f0;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid #d4a017;
+    outline-offset: 2px;
+}
+
+.contact-form button {
+    width: fit-content;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    background: #f0f0f0;
+    color: #000;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background: #d4a017;
+}
+
+
+/* Nombre y calificación dentro de la reseña */
+.review strong {
+    color: #d4a017;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Texto de reseña */
+.review p {
+    color: #bbb;
+    font-style: italic;
+}
+
+/* Sección de contacto centrada */
+.contacto {
+    text-align: center;
+}
+
+/* Párrafos de contacto */
+.contacto p {
+    margin: 10px 0;
+    color: #000000;
+    filter: drop-shadow(0 0 1px #f0f0f0)
+}
+
+/* Formulario de contacto: filas con etiqueta y campo en la misma línea */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin: 20px auto 0;
+    align-items: stretch;
+}
+
+.contact-form .form-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.contact-form label {
+    border-radius: 6px;
+    min-width: 160px;
+    text-align: center;
+    color: #000000;
+    font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: rgba(25, 25, 25, 0.5);
+    color: #f0f0f0;
+}
+
+.contact-form .form-actions {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+@media (max-width: 700px) {
+    .contact-form .form-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contact-form label {
+        text-align: left;
+        min-width: 0;
+    }
+}
+
+/* Pie de página */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #111;
+    color: #666;
+    border-top: 1px solid #333;
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    nav a {
+        margin: 0 10px;
+    }
+
+    .hero {
+        padding: 40px 10px;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+}

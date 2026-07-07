@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Bobber - Taller de Motos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Advent+Pro:ital,wght@0,100..900;1,100..900&family=Notable&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header id="header">
+        <div class="logo">
+            <img src="./Imagenes/imgLogo.png" alt="Logo de taller mecánico">
+            <div class="logo-texto">Taller de Motos</div>
+        </div>
+        <nav>
+            <a href="./index.html?seccion=inicio">Inicio</a>
+            <a href="./index.html?seccion=trabajos">Trabajos</a>
+            <a href="./index.html?seccion=productos">Productos</a>
+            <a href="./index.html?seccion=resenas">Reseñas</a>
+            <a href="./index.html?seccion=contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="pagina-detalle">
+        <div class="detalle-card">
+            <a href="index.html#trabajos" class="detalle-volver">← Volver a trabajos</a>
+            <h2 class="detalle-titulo">Shadow Bobber</h2>
+            <div class="detalle-imagen" style="background-image: url(./Imagenes/shadowBobber.jpg);"></div>
+            <div class="detalle-contenido">
+                <p class="detalle-resumen">Transformación completa de una Honda Shadow 750 a estilo bobber clásico.</p>
+
+                <h3 class="detalle-subtitulo">Modificaciones realizadas:</h3>
+                <ul class="detalle-lista">
+                    <li>Escape custom 2 en 1 con acabado cromado negro</li>
+                    <li>Asiento individual en cuero engrasado a mano</li>
+                    <li>Guardabarros trasero recortado</li>
+                    <li>Pintura mate con detalles en dorado</li>
+                    <li>Manillar de drag bar</li>
+                    <li>Velocímetro mini digital</li>
+                </ul>
+
+                <p class="detalle-pie">Tiempo de trabajo: 3 semanas | Presupuesto: consultar</p>
+            </div>
+            <div class="detalle-actions">
+                <a href="#" class="section-top-link detalle-nav-link" onclick="window.history.back(); return false;">Página anterior</a>
+                <a href="#header" class="section-top-link detalle-nav-link">↑ Subir</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Taller de Motos - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

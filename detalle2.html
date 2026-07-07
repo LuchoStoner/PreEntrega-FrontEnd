@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrambler 250 - Taller de Motos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Advent+Pro:ital,wght@0,100..900;1,100..900&family=Notable&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header id="header">
+        <div class="logo">
+            <img src="./Imagenes/imgLogo.png" alt="Logo de taller mecánico">
+            <div class="logo-texto">Taller de Motos</div>
+        </div>
+        <nav>
+            <a href="./index.html?seccion=inicio">Inicio</a>
+            <a href="./index.html?seccion=trabajos">Trabajos</a>
+            <a href="./index.html?seccion=productos">Productos</a>
+            <a href="./index.html?seccion=resenas">Reseñas</a>
+            <a href="./index.html?seccion=contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="pagina-detalle">
+        <div class="detalle-card">
+            <a href="index.html#trabajos" class="detalle-volver">← Volver a trabajos</a>
+            <h2 class="detalle-titulo">Scrambler 250</h2>
+            <div class="detalle-imagen" style="background-image: url('./Imagenes/scrambler.jpg');"></div>
+            <div class="detalle-contenido">
+                <p class="detalle-resumen">Conversión de una moto estándar a estilo scrambler, lista para asfalto y camino de tierra.</p>
+
+                <h3 class="detalle-subtitulo">Modificaciones realizadas:</h3>
+                <ul class="detalle-lista">
+                    <li>Neumáticos mixtos on/off road</li>
+                    <li>Guardabarros delantero alto tipo enduro</li>
+                    <li>Manillar ancho con crossbar</li>
+                    <li>Faros redondos LED con rejilla protectora</li>
+                    <li>Escape elevado lateral derecho</li>
+                    <li>Portaequipajes trasero desmontable</li>
+                </ul>
+
+                <p class="detalle-pie">Tiempo de trabajo: 2 semanas | Presupuesto: consultar</p>
+            </div>
+            <div class="detalle-actions">
+                <a href="#" class="section-top-link detalle-nav-link" onclick="window.history.back(); return false;">Página anterior</a>
+                <a href="#header" class="section-top-link detalle-nav-link">↑ Subir</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Taller de Motos - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

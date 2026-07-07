@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Revisa y modifica los productos agregados a tu carrito de compras del Taller de Motos.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Carrito - Taller de Motos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Advent+Pro:ital,wght@0,100..900;1,100..900&family=Notable&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="./Imagenes/imgLogo.png" alt="Logo de taller mecánico">
+            <div class="logo-texto">Taller de Motos</div>
+        </div>
+        <nav aria-label="Navegación principal">
+            <a href="./index.html?seccion=inicio">Inicio</a>
+            <a href="./index.html?seccion=trabajos">Trabajos</a>
+            <a href="./index.html?seccion=productos">Productos</a>
+            <a href="./index.html?seccion=resenas">Reseñas</a>
+            <a href="./index.html?seccion=contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="cart-page">
+        <h2>Tu carrito</h2>
+        <div class="cart-page-summary">
+            <p id="cart-page-count">0 productos</p>
+            <div class="cart-total-highlight">
+                <p id="cart-page-total">Total: $0</p>
+            </div>
+        </div>
+        <div id="cart-page-items" class="cart-page-items"></div>
+
+        <form id="checkout-form" class="checkout-form">
+            <h3>Datos para finalizar compra</h3>
+            <div class="form-row">
+                <label for="checkout-name">Nombre completo:</label>
+                <input type="text" id="checkout-name" name="checkout-name" required>
+            </div>
+            <div class="form-row">
+                <label for="checkout-email">Correo electrónico:</label>
+                <input type="email" id="checkout-email" name="checkout-email" required>
+            </div>
+            <div class="form-row">
+                <label for="checkout-address">Dirección:</label>
+                <input type="text" id="checkout-address" name="checkout-address" required>
+            </div>
+            <div class="form-row form-actions">
+                <button type="submit" class="btn">Terminar compra</button>
+            </div>
+            <div id="checkout-feedback" class="feedback" aria-live="polite"></div>
+        </form>
+
+        <div class="cart-actions">
+            <a href="./index.html?seccion=productos" class="btn">Seguir comprando</a>
+            <button type="button" id="clear-cart-btn" class="btn btn-danger">Vaciar carrito</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Taller de Motos - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

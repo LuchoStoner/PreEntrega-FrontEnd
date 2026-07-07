@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Taller de motos especializado en customización, restauración y productos para motociclistas.">
+    <meta name="keywords" content="taller de motos, customización, restauración, accesorios motos, carrito de compras">
+    <meta name="author" content="Taller de Motos">
+    <title>Taller de Motos | Customización y Restauración</title>
+    
+    <!-- Links de fuentes de Google Fonts para estilos tipográficos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Advent+Pro:ital,wght@0,100..900;1,100..900&family=Notable&display=swap" rel="stylesheet">
+    
+    <!-- Enlace al archivo CSS que define los estilos de la página -->
+    <link rel="stylesheet" href="estilos.css">
+
+</head>
+<body>
+    <header id="header">
+        <div class="logo"><img src="./Imagenes/imgLogo.png" alt="Logo del Taller de Motos"></div>
+        <div class="logo-texto">Taller de Motos</div>
+        <nav aria-label="Navegación principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#trabajos">Trabajos</a>
+            <a href="#productos">Productos</a>
+            <a href="#resenas">Reseñas</a>  
+            <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="header-actions">
+            <a id="cart-count" class="cart-badge" href="carrito.html">Carrito: 0</a>
+        </div>
+    </header>
+
+    <!-- Inicio: sección principal de bienvenida -->
+    <section id="inicio" class="hero">
+        <h1>Tu moto, tu estilo</h1>
+        <p>Transformamos tu moto en una pieza única. Customización, restauración y mecánica.</p>
+        <a href="#trabajos" class="btn">Ver Trabajos</a>
+    </section>
+
+    <!-- Trabajos: sección con tarjetas clickeables que llevan a páginas de detalle -->
+    <section id="trabajos" class="trabajos">
+        <h2>Nuestros Trabajos</h2>
+        <p>Haz clic en cualquier proyecto para ver los detalles</p>
+
+        <div class="grid">
+
+            <!-- Proyecto 1: tarjeta con enlace a detalle1.html -->
+            <a href="detalle1.html" class="card" aria-label="Ver proyecto Shadow Bobber">
+                <div class="card-img" role="img" aria-label="Moto custom Shadow Bobber" style="background-image:url('./Imagenes/shadowBobber.jpg'); background-color:#8B4513;"> </div>
+                <h3>Shadow Bobber</h3>
+                <p>Transformación completa a estilo bobber. Escape custom, asiento en cuero, pintura mate.</p>
+                <span class="precio">Ver detalles →</span>
+            </a>
+
+            <!-- Proyecto 2: tarjeta con enlace a detalle2.html -->
+            <a href="detalle2.html" class="card" aria-label="Ver proyecto Scrambler 250">
+                <div class="card-img" role="img" aria-label="Moto custom Scrambler 250" style="background-image:url('./Imagenes/scrambler.jpg'); background-color:#2F4F4F;"> </div>
+                <h3>Scrambler 250</h3>
+                <p>Neumáticos mixtos, guardabarros alto, manillar ancho y faro redondo LED.</p>
+                <span class="precio">Ver detalles →</span>
+            </a>
+
+            <!-- Proyecto 3: tarjeta con enlace a detalle3.html -->
+            <a href="detalle3.html" class="card" aria-label="Ver proyecto Cafe Racer 400">
+                <div class="card-img" role="img" aria-label="Moto custom Cafe Racer 400" style="background-image:url('./Imagenes/cafeRacer.jpg'); background-color:#800000;"> </div>
+                <h3>Cafe Racer 400</h3>
+                <p>Colín trasero, manillares bajos, velocímetro digital y escape corto.</p>
+                <span class="precio">Ver detalles →</span>
+            </a>
+
+        </div>
+        <a href="#header" class="section-top-link" aria-label="Volver al inicio">↑ Subir</a>
+    </section>
+
+    <section id="productos" class="productos">
+        <h2>Productos destacados</h2>
+        <div id="cart-feedback" class="feedback" aria-live="polite"></div>
+        <div class="productos-layout">
+            <div id="productos-container" class="grid productos-grid" aria-live="polite"></div>
+            <aside class="cart-panel" aria-label="Resumen del carrito">
+                <h3>Tu carrito</h3>
+                <ul id="cart-list" class="cart-list"></ul>
+                <p id="cart-total" class="cart-total">Total: $0</p>
+                <a href="carrito.html" class="btn btn-small cart-view-link">Ver carrito</a>
+            </aside>
+        </div>
+        <a href="#header" class="section-top-link" aria-label="Volver al inicio">↑ Subir</a>
+    </section>
+
+    <!-- Reseñas: testimonios de clientes dentro de bloques con estilo -->
+    <section id="resenas" class="resenas">
+        <h2>Reseñas de Clientes</h2>
+        <div class="grid">
+
+            <div class="review">
+                <strong>★★★★★ Carlos M.</strong>
+                <p>"Dejaron mi moto increíble. El trabajo de pintura y el asiento en cuero son de otro nivel."</p>
+            </div>
+
+            <div class="review">
+                <strong>★★★★★ Ana R.</strong>
+                <p>"Muy profesionales. Cumplieron con los tiempos y el presupuesto. Totalmente recomendados."</p>
+            </div>
+
+            <div class="review">
+                <strong>★★★★☆ Diego L.</strong>
+                <p>"Excelente atención. Mi scrambler quedó justo como la imaginaba. Volveré por más."</p>
+            </div>
+
+        </div>
+        <a href="#header" class="section-top-link" aria-label="Volver al inicio">↑ Subir</a>
+    </section>
+
+    <!-- Contacto: datos de ubicación y medios para comunicarse con el taller -->
+    <section id="contacto" class="contacto">
+        <h2>Contacto</h2>
+
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+
+        <form action="https://formspree.io/f/xyklqwzz" method="POST" target="_self" autocomplete="off" class="contact-form" novalidate>
+            <div class="form-row">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div class="form-row">
+                <label for="email">Correo electrónico:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-row">
+                <label for="mensaje">Mensaje:</label>
+                <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+            </div>
+
+            <div class="form-row form-actions">
+                <button type="submit" class="btn">Enviar</button>
+            </div>
+        </form>
+        <a href="#header" class="section-top-link" aria-label="Volver al inicio">↑ Subir</a>
+    </section>
+
+    <!-- Footer: pie de página con derechos de autor -->
+    <footer>
+        <p>© 2026 Taller de Motos - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
